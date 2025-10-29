@@ -1,10 +1,13 @@
 package com.example.employee.services.impl;
 
+import java.lang.reflect.Field;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.util.ReflectionUtils;
 import org.springframework.stereotype.Service;
 
 import com.example.employee.dto.EmployeeDTO;
@@ -87,6 +90,20 @@ public class EmployeeServiceImpl implements EmployeeService{
 		Employee employee = employeeRepository.findById(employeeId).orElseThrow(() -> new ResourceNotFoundException("Employee", "id", employeeId));
 		employeeRepository.deleteById(employee.getId());
 		return "Employee with id "+employeeId+" is deleted successfully";
+	}
+
+	@Override
+	public EmployeeDTO updateEmployeePartial(Map<String, Object> update, Long employeeId) {
+		Employee employee = employeeRepository.findById(employeeId).orElseThrow(() -> new ResourceNotFoundException("Employee", "id", employeeId));
+		update.forEach((field,value) -> {
+			Field fieldToBeUpdated = ReflectionUtils.findRequiredField(Employee.class, field);
+			fieldToBeUpdated.setAccessible(true);
+			ReflectionUtils.setField(fieldToBeUpdated, employee, value);
+		});
+		
+		employeeRepository.save(employee);
+		
+		return modelMapper.map(employee, EmployeeDTO.class);
 	}
 
 }

@@ -20,6 +20,8 @@ public class Employee {
 	private String name;
 	private String email;
 	private Integer age;
+	private String role;
+	private double salary;
 	private LocalDate dateOfJoining;
 	private boolean isActive;
 }

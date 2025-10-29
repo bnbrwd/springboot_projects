@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.employee.dto.EmployeeDTO;
 import com.example.employee.services.EmployeeService;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class EmployeeController {
 	
@@ -70,7 +72,7 @@ public class EmployeeController {
 	
 	
 	@PostMapping("/addEmployee")
-	public ResponseEntity<EmployeeDTO> addEmployee(@RequestBody EmployeeDTO employeeDTO) {
+	public ResponseEntity<EmployeeDTO> addEmployee(@RequestBody @Valid EmployeeDTO employeeDTO) {
 		EmployeeDTO response = employeeService.addEmployee(employeeDTO);
 		return new ResponseEntity<EmployeeDTO>(response, HttpStatus.CREATED);
 	}
